@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button, Checkbox, Paper, PasswordInput, TextInput, Title, Anchor } from '@mantine/core';
 import classes from '../../../shared/ui/AuthPage.module.css';
-import api from '../../../shared/api';
+import { login } from '../../../shared/api';
 
 export function LoginPage() {
   const [email, setEmail] = useState('');
@@ -10,22 +10,21 @@ export function LoginPage() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
-    try {
-      const formData = new URLSearchParams();
-      formData.append('username', email);
-      formData.append('password', password);
+const handleLogin = async () => {
+  try {
+    const formData = new URLSearchParams();
 
-      const response = await api.post('/auth/login', formData, {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
-      });
+    formData.append('username', email);
+    formData.append('password', password);
 
-      localStorage.setItem('token', response.data.access_token);
-      navigate('/profile');
-    } catch (err: any) {
-      setError('Неверный email или пароль');
-    }
-  };
+    await login(formData);
+
+    navigate('/profile');
+
+  } catch {
+    setError('Неверный email или пароль');
+  }
+};
 
   return (
     <div className={classes.wrapper}>

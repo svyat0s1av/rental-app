@@ -28,7 +28,10 @@ import {
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { PropertyCard } from "../../../entities/property";
-import type { Property, User, Contract, Payment } from "../types";
+import type { Property } from "../../../entities/property";
+import type { User } from "../../../entities/user";
+import type { Contract } from "../../../entities/contract";
+import type { Payment } from "../../../entities/payment";
 import api, { BACKEND_URL } from "../../../shared/api";
 
 export function ProfilePage() {
@@ -64,7 +67,6 @@ export function ProfilePage() {
       }
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        localStorage.removeItem("token");
         navigate("/login");
         return;
       }
